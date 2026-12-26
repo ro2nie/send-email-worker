@@ -17,7 +17,7 @@ permissions:
 jobs:
   install-dependencies:
     name: 💾 Install Dependencies
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -32,7 +32,7 @@ jobs:
     name: 🚀 Deploy
     needs: quality-checks
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     # Holds the Cloudflare secrets.
     environment: production
