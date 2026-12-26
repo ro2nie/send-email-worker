@@ -27,3 +27,26 @@ jobs:
   quality-checks:
     needs: install-dependencies
     uses: ./.github/workflows/_quality-checks.yml
+
+  deploy:
+    name: 🚀 Deploy
+    needs: quality-checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Holds the Cloudflare secrets.
+    environment: production
+    permissions:
+      contents: read
+    # Never run two deploys at once.
+    concurrency:
+      group: deploy
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: ./.github/actions/setup-node-pnpm
+      # Secrets already on the worker stay as they are. --keep-vars does the same for variables set in
+      # the Cloudflare dashboard, which a deploy otherwise deletes.
+      - run: pnpm exec wrangler deploy --keep-vars
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
