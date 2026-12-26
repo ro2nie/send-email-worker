@@ -23,3 +23,12 @@ This is an example project made to be used as a quick start into building OpenAP
 1. Run `wrangler dev` to start a local instance of the API.
 2. Open `http://localhost:9000/` in your browser to see the Swagger interface where you can try the endpoints.
 3. Changes made in the `src/` folder will automatically trigger the server to reload, you only need to refresh the Swagger interface.
+
+## Deployment
+
+Every push to `master` deploys the worker to Cloudflare once the checks pass. This needs two GitHub Actions secrets:
+
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token with the "Edit Cloudflare Workers" permissions, for that account only.
+- `CLOUDFLARE_ACCOUNT_ID`: the ID of the Cloudflare account that has the worker.
+
+The deploy doesn't change the worker's own secrets. To update those, edit `secrets.json` and run `pnpm run loadsecrets`.
