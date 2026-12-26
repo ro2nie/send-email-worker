@@ -26,7 +26,7 @@ This is an example project made to be used as a quick start into building OpenAP
 
 ## Deployment
 
-Every push to `master` deploys the worker to Cloudflare once the checks pass. This needs two GitHub Actions secrets:
+Every push to `master` deploys the worker to Cloudflare once the checks pass. This needs two secrets in the GitHub environment called `production`:
 
 - `CLOUDFLARE_API_TOKEN`: a Cloudflare API token with the "Edit Cloudflare Workers" permissions, for that account only.
 - `CLOUDFLARE_ACCOUNT_ID`: the ID of the Cloudflare account that has the worker.
