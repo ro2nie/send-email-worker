@@ -7,7 +7,7 @@ export const getEmailContent = {
           <p>Móvil/Teléfono: <a href="tel:{{params.phoneNumber}}">{{params.phoneNumber}}</a></p>
           <p>Enviado el: {{params.dateTime}}.</p>
           <p>Mensaje:</p>
-          <p>{{params.customerEmailBody}}</p>
+          <p style="white-space: pre-line">{{params.customerEmailBody}}</p>
         </body>
        </html>`,
   'en-GB': `<html>
@@ -18,7 +18,7 @@ export const getEmailContent = {
           <p>Phone number: <a href="tel:{{params.phoneNumber}}">{{params.phoneNumber}}</a></p>
           <p>Sent on {{params.dateTime}}.</p>
           <p>Message:</p>
-          <p>{{params.customerEmailBody}}</p>
+          <p style="white-space: pre-line">{{params.customerEmailBody}}</p>
         </body>
       </html>`,
 };
